@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ônibus Online</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#10141a;color:#fff;font-family:sans-serif}
+canvas{display:block;touch-action:none}
+button{font:bold 15px sans-serif;color:#fff;background:rgba(20,28,38,.75);border:1px solid #fff6;border-radius:10px;min-width:54px;min-height:48px;touch-action:none}
+button.on{background:#f2b134;color:#17120a}
+.grupo{position:fixed;display:flex;gap:8px}
+#dir{left:12px;bottom:12px}
+#dir button{width:78px;height:78px;font-size:30px}
+#ped{right:12px;bottom:12px}
+#ped button{width:84px;height:84px}
+#marchas{right:12px;bottom:108px}
+#topo{right:8px;top:8px;flex-wrap:wrap;justify-content:flex-end;max-width:62%}
+#painel{position:fixed;left:8px;top:8px;background:#000a;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.5;max-width:36%}
+#vel{font-size:24px;font-weight:bold}
+#menu{position:fixed;inset:0;background:#10141aee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:9}
+#menu input{font-size:18px;padding:10px;border-radius:8px;border:0;width:260px}
+#menu button{width:260px}
+#erro{color:#ff8a80;text-align:center;padding:0 16px}
+</style>
+</head>
+<body>
+<div id="painel">
+  <div><span id="vel">0</span> km/h &nbsp; Marcha <b id="marcha">N</b></div>
+  <div id="missao"></div>
+  <div>Passageiros: <b id="pass">0</b> · Pontos: <b id="pontos">0</b></div>
+  <div id="rede">Sozinho</div>
+</div>
+<div id="topo" class="grupo">
+  <button id="setaE">⬅ Seta</button>
+  <button id="setaD">Seta ➡</button>
+  <button id="porta">Portas</button>
+  <button id="letreiro">Letreiro</button>
+  <button id="camera">Câmera</button>
+  <button id="buzina">Buzina</button>
+</div>
+<div id="dir" class="grupo"><button id="esq">◀</button><button id="drt">▶</button></div>
+<div id="marchas" class="grupo"><button id="menos">−</button><button id="mais">+</button></div>
+<div id="ped" class="grupo"><button id="freio">FREIO</button><button id="acel">ACELERA</button></div>
+<div id="menu">
+  <h2>Ônibus Online</h2>
+  <input id="nome" maxlength="12" placeholder="Seu nome">
+  <input id="sala" maxlength="12" placeholder="Código da sala (ex: amigos42)">
+  <button id="online">Jogar online</button>
+  <button id="solo">Jogar sozinho</button>
+  <div id="erro"></div>
+</div>
+<script src="three.min.js"></script>
+<script src="mqtt.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
